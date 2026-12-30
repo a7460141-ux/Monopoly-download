@@ -4,7 +4,7 @@
 
 ## 下載
 
-1. **[按這裡下載遊戲](https://github.com/a7460141-ux/Monopoly-download/releases/latest/download/Monopoly.zip)**（約 170 MB）
+1. **[按這裡下載遊戲](https://github.com/a7460141-ux/Monopoly-download/releases/latest/download/Monopoly.zip)**（約 310 MB）
 2. 在壓縮檔上按右鍵 →「解壓縮全部」。一定要先解壓縮，不要直接在壓縮檔裡打開。
 3. 打開資料夾，點兩下「異界領主.exe」。
 
