@@ -1,0 +1,24 @@
+# 收到 incoming 分支時，把分段的檔案接回來、核對，再放到 Releases
+name: release
+on:
+  push:
+    branches: [incoming]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join and check
+        run: |
+          for f in game.exe game.pck Monopoly.zip; do cat parts/$f.* > $f; done
+          sha256sum -c sums.txt
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -r .build latest.json)"
+          jq -r .notes latest.json > notes.txt
+          gh release create "$tag" --draft --target main --title "第 $(jq -r .build latest.json) 版" --notes-file notes.txt latest.json game.exe game.pck Monopoly.zip
+          gh release edit "$tag" --draft=false --latest
